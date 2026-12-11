@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efeeea">
 <title>blackthing&amp;co</title>
-<meta name="description" content="Find the bottleneck. Redesign the process. Test it live. Capture the value. &amp; repeat.">
+<meta name="description" content="It's not just plugging in tech. Real shifts happen through people.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="blackthing&amp;co">
+<meta property="og:description" content="It's not just plugging in tech. Real shifts happen through people.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-weight='800' font-size='20' fill='%23efeeea' text-anchor='middle'%3E%26amp;%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=blackthing%26co&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #efeeea;
@@ -15,69 +23,258 @@
     --mute: #5c5c58;
     --rule: #cfcdc6;
     --grot: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    --cond: "Anton", "Impact", "Arial Narrow", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
-    --pad: clamp(24px, 6vw, 80px);
+    --pad: clamp(22px, 5.4vw, 72px);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; color-scheme: light; }
   body {
     background: var(--paper); color: var(--ink);
-    font-family: var(--mono); font-size: 15px; line-height: 1.45;
+    font-family: var(--mono); font-size: 10px; line-height: 1.45;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column;
+    overflow-x: hidden;
   }
-  /* paper grain */
+  /* paper grain — rendered behind content so dragging stickies never forces full-screen blend recompositing */
   body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .35; mix-blend-mode: multiply;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   a { color: inherit; }
 
-  /* one screen: cover + footer, no scroll */
-  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-  .page { position: relative; flex: 1; padding: var(--pad); }
-  .folio { font-size: clamp(10px, 1.1vmin + 4px, 12px); letter-spacing: .04em; }
+  .page { position: relative; z-index: 1; flex: 1; padding: var(--pad); }
+  .folio { font-size: clamp(7.5px, 0.75vmin + 2.7px, 8.5px); letter-spacing: .04em; }
 
   .cover { display: flex; flex-direction: column; justify-content: center; }
   .cover .logo {
     font-family: var(--grot); font-weight: 800; letter-spacing: -.045em; line-height: .9;
     /* scales with width and height; never overflows */
-    font-size: min(13.5vw, 20vh, 200px);
+    font-size: min(9.1vw, 13.5vh, 135px);
     white-space: nowrap;
     margin-left: -0.041em; /* offset the "b" side bearing */
   }
   /* offset mono side bearing to align with logo */
   .cover .folio, .contact .mail, .contact .folio { margin-left: -0.088em; }
-  .cover .promise {
-    font-size: clamp(13px, min(1.6vw, 2.2vh), 20px); line-height: 1.4;
-    margin: 1.2em 0 min(2.4vw, 3vh) -0.088em;
-  }
-
   .cover .folio { color: #9c9a94; }
   .cover .sub {
     font-weight: 600;
-    font-size: clamp(13px, min(1.6vw, 2.2vh), 20px); line-height: 1.4;
-    margin: min(3vw, 4vh) 0 0 -0.088em;
+    font-size: clamp(13.5px, min(1.66vw, 2.6vh), 21.5px); line-height: 1.38;
+    margin: min(2vw, 2.7vh) 0 min(1.6vw, 2vh) -0.088em;
   }
 
-  /* typewriter loop */
-  .promise { min-height: 7em; } /* 5 lines reserved so nothing jumps */
-  .promise .typed { display: block; }
+  /* typewriter */
+  .sub { min-height: 2.8em; } /* 2 lines reserved so nothing jumps */
+  .sub .typed { display: block; }
   .cur::after { content: ""; display: inline-block; width: .55em; height: 1.05em; background: var(--ink); vertical-align: -.15em; margin-left: 2px; animation: blink 1.05s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  .contact { display: flex; justify-content: space-between; align-items: end; gap: 12px 24px; flex-wrap: wrap; padding: 0 var(--pad) min(var(--pad), 6vh); }
+  .contact { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 12px 24px; flex-wrap: wrap; padding: 0 var(--pad) min(var(--pad), 6vh); }
   .contact .links { display: flex; align-items: center; gap: 18px; }
-  .contact .gh { display: block; width: clamp(18px, min(2vw, 2.8vh), 24px); height: auto; color: var(--ink); }
+  .contact .gh { display: block; width: clamp(12.5px, min(1.35vw, 1.9vh), 16px); height: auto; color: var(--ink); }
   .contact .gh svg { display: block; width: 100%; height: auto; }
   .contact .gh:hover { opacity: .6; }
-  .contact .mail { font-size: clamp(15px, min(2.2vw, 3vh), 28px); text-decoration: none; border-bottom: 2px solid var(--ink); }
+  .contact .mail { font-weight: 400; font-size: clamp(9px, min(1.08vw, 1.5vh), 13.5px); text-decoration: none; border-bottom: 1px solid var(--ink); }
+  .contact .folio { font-size: clamp(8px, min(0.85vw, 1.17vh), 11px); letter-spacing: 0.01em; }
 
   @media (max-width: 560px) {
     .contact { flex-direction: column; align-items: flex-start; }
   }
   .contact .right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
   @media (max-width: 560px) { .contact .right { align-items: flex-start; } }
+
+  /* macOS Stickies */
+  .stickies-dock {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: min(2vw, 22px);
+    margin-left: -0.088em;
+    max-width: 100%;
+  }
+  .stickies-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 100%;
+  }
+  .sticky {
+    position: relative;
+    background: #a7ff9e;
+    color: #0d0d0d;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: grab;
+    touch-action: none;
+    transition: box-shadow .12s ease;
+    contain: layout style;
+    z-index: 10;
+    max-width: 100%;
+  }
+  .sticky:focus-visible {
+    outline: 2px solid #0d0d0d;
+    outline-offset: 2px;
+  }
+  .sticky.is-active {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  }
+  .sticky.is-dragging {
+    cursor: grabbing;
+    will-change: transform;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+  }
+  .sticky--sm {
+    width: clamp(216px, 25.2vw, 324px);
+  }
+  .sticky--hero {
+    width: clamp(234px, 30.6vw, 387px);
+    min-height: 106px;
+  }
+  .sticky.is-expanded {
+    width: clamp(270px, 37.8vw, 468px);
+    min-height: 162px;
+  }
+  .sticky.is-expanded .sticky-body {
+    padding: 8px 13px 16px;
+  }
+  .sticky-bar {
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background .1s ease;
+    touch-action: none;
+  }
+  .sticky.is-active .sticky-bar,
+  .sticky:hover .sticky-bar,
+  .sticky.is-collapsed .sticky-bar {
+    background: #7ef471;
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+  }
+  .sticky-bar-title {
+    display: none;
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 6px;
+    flex: 1;
+  }
+  .sticky.is-collapsed .sticky-bar-title {
+    display: block;
+  }
+  .sticky-controls {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .sticky-btn {
+    position: relative;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    width: 9px;
+    height: 9px;
+    display: grid;
+    place-items: center;
+    color: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .1s ease, color .1s ease;
+  }
+  /* larger invisible touch/click target while keeping authentic 7px macOS Stickies visual */
+  .sticky-btn::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+  .sticky.is-active .sticky-btn,
+  .sticky:hover .sticky-btn,
+  .sticky.is-collapsed .sticky-btn {
+    opacity: 1;
+  }
+  .sticky-btn:hover {
+    color: #000;
+  }
+  .sticky-btn svg {
+    display: block;
+    width: 7px;
+    height: 7px;
+  }
+  .sticky-body {
+    padding: 5px 10px 12px;
+    font-size: clamp(12.5px, 1.4vw, 18px);
+    line-height: 1.24;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+  .sticky-title {
+    font-weight: 700;
+    display: block;
+  }
+  .sticky.is-collapsed {
+    min-height: 0;
+  }
+  .sticky.is-collapsed .sticky-body {
+    display: none;
+  }
+  .sticky.is-closed {
+    display: none;
+  }
+  .stickies-restore {
+    display: none;
+    align-self: flex-start;
+    margin-top: 10px;
+    margin-left: -0.088em;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #9c9a94;
+    color: #9c9a94;
+    font-family: var(--mono);
+    font-size: clamp(8px, 0.825vmin + 3px, 9px);
+    letter-spacing: .04em;
+    cursor: pointer;
+    padding: 0 0 1px;
+  }
+  .stickies-restore:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .stickies-restore.is-visible { display: inline-block; }
+
+  @media (max-width: 640px) {
+    .stickies-dock {
+      flex-direction: column;
+      margin-left: 0;
+    }
+    .stickies-col,
+    .sticky--hero,
+    .sticky--sm,
+    .sticky.is-expanded {
+      width: 100%;
+    }
+    .sticky {
+      touch-action: auto;
+      cursor: default;
+    }
+    .sticky-bar {
+      height: 18px;
+      cursor: grab;
+    }
+    .sticky-btn {
+      opacity: 1;
+    }
+  }
 </style>
 </head>
 <body>
@@ -85,9 +282,77 @@
 <!-- P.01 -->
 <header class="page cover">
   <h1 class="logo">blackthing&amp;co</h1>
-  <p class="sub">It's not just plugging in tech.<br>Real shifts happen through people.</p>
-  <p class="promise" aria-label="Find the bottleneck. Redesign the process. Test it live. Capture the value. &amp; repeat.">Find the bottleneck.<br>Redesign the process.<br>Test it live.<br>Capture the value.<br>&amp; repeat.</p>
+  <p class="sub" aria-label="It's not just plugging in tech. Real shifts happen through people.">It's not just plugging in tech.<br>Real shifts happen through people.</p>
   <span class="folio">P.01 // PRESENTATION</span>
+
+  <div class="stickies-dock" aria-label="Sticky notes">
+    <article class="sticky sticky--hero" data-sticky tabindex="0">
+      <div class="sticky-bar">
+        <button class="sticky-btn" type="button" data-action="close" aria-label="Close note" title="Close">
+          <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="6" height="6"/></svg>
+        </button>
+        <span class="sticky-bar-title">hello</span>
+        <div class="sticky-controls">
+          <button class="sticky-btn" type="button" data-action="collapse" aria-label="Collapse note" title="Collapse">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 7L7 1V7H1Z"/></svg>
+          </button>
+          <button class="sticky-btn" type="button" data-action="expand" aria-label="Expand note" title="Expand">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="6" height="6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sticky-body">
+        <span class="sticky-title">hello</span>
+        when everything is small and simple<br>
+        you understand it
+      </div>
+    </article>
+
+    <div class="stickies-col">
+      <article class="sticky sticky--sm" data-sticky tabindex="0">
+        <div class="sticky-bar">
+          <button class="sticky-btn" type="button" data-action="close" aria-label="Close note" title="Close">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="6" height="6"/></svg>
+          </button>
+          <span class="sticky-bar-title">what godel said</span>
+          <div class="sticky-controls">
+            <button class="sticky-btn" type="button" data-action="collapse" aria-label="Collapse note" title="Collapse">
+              <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 7L7 1V7H1Z"/></svg>
+            </button>
+            <button class="sticky-btn" type="button" data-action="expand" aria-label="Expand note" title="Expand">
+              <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="6" height="6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sticky-body">
+          <span class="sticky-title">what godel said</span>
+          the theorem of incompleteness says more about life itself than maths
+        </div>
+      </article>
+
+      <article class="sticky sticky--sm is-active" data-sticky tabindex="0">
+        <div class="sticky-bar">
+          <button class="sticky-btn" type="button" data-action="close" aria-label="Close note" title="Close">
+            <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="6" height="6"/></svg>
+          </button>
+          <span class="sticky-bar-title">bottlenecks</span>
+          <div class="sticky-controls">
+            <button class="sticky-btn" type="button" data-action="collapse" aria-label="Collapse note" title="Collapse">
+              <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 7L7 1V7H1Z"/></svg>
+            </button>
+            <button class="sticky-btn" type="button" data-action="expand" aria-label="Expand note" title="Expand">
+              <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="6" height="6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sticky-body">
+          <span class="sticky-title">bottlenecks</span>
+          where are they?
+        </div>
+      </article>
+    </div>
+  </div>
+  <button class="stickies-restore" type="button" data-restore-stickies>RESTORE NOTES</button>
 </header>
 
 <footer class="contact" id="contacto">
@@ -96,7 +361,7 @@
   </div>
   <div class="right">
     <!-- TODO: GitHub org URL -->
-    <a class="gh" href="#" aria-label="GitHub" title="GitHub (coming soon)">
+    <a class="gh" href="#contacto" aria-label="GitHub (coming soon)" aria-disabled="true" title="GitHub (coming soon)">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
     <span class="folio">blackthing&amp;co — Santiago, 2026</span>
@@ -105,37 +370,181 @@
 
 <script>
   (function () {
-    const el = document.querySelector(".promise");
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const LINES = ["Find the bottleneck.", "Redesign the process.", "Test it live.", "Capture the value.", "& repeat."];
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const esc = t => t.replace(/&/g, "&amp;");
-    const out = document.createElement("span");
-    out.className = "typed"; out.setAttribute("aria-hidden", "true");
+    var el = document.querySelector(".sub");
+    if (!el || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var LINES = ["It's not just plugging in tech.", "Real shifts happen through people."];
+    var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var esc = function (t) { return t.replace(/&/g, "&amp;"); };
+    var out = document.createElement("span");
+    out.className = "typed";
+    out.setAttribute("aria-hidden", "true");
 
     async function type() {
-      const done = [];
-      for (const line of LINES) {
-        for (let i = 1; i <= line.length; i++) {
-          out.innerHTML = [...done, `<span class="cur">${esc(line.slice(0, i))}</span>`].join("<br>");
+      var done = [];
+      for (var l = 0; l < LINES.length; l++) {
+        var line = LINES[l];
+        for (var i = 1; i <= line.length; i++) {
+          out.innerHTML = done.concat('<span class="cur">' + esc(line.slice(0, i)) + '</span>').join("<br>");
           await sleep(38 + Math.random() * 30);
         }
         done.push(esc(line));
-        await sleep(line === LINES[3] ? 700 : 260);
+        if (l < LINES.length - 1) await sleep(350);
       }
-      out.innerHTML = done.slice(0, -1).join("<br>") + `<br><span class="cur">${done.at(-1)}</span>`;
+      out.innerHTML = done.slice(0, -1).join("<br>") + '<br><span class="cur">' + done[done.length - 1] + '</span>';
     }
-    async function erase() {
-      let text = LINES.join("\n");
-      while (text.length) {
-        text = text.slice(0, -1);
-        out.innerHTML = `<span class="cur">${esc(text).replace(/\n/g, "<br>")}</span>`;
-        await sleep(12);
+
+    function start() {
+      el.textContent = "";
+      el.appendChild(out);
+      type();
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      Promise.race([document.fonts.ready, sleep(1200)]).then(start);
+    } else {
+      start();
+    }
+  })();
+
+  (function () {
+    var notes = Array.prototype.slice.call(document.querySelectorAll("[data-sticky]"));
+    var restoreBtn = document.querySelector("[data-restore-stickies]");
+    var ghLink = document.querySelector(".contact .gh[aria-disabled='true']");
+    if (ghLink) {
+      ghLink.addEventListener("click", function (e) { e.preventDefault(); });
+    }
+
+    var topZ = 20;
+    var states = [];
+
+    function activate(note) {
+      notes.forEach(function (n) { n.classList.remove("is-active"); });
+      note.classList.add("is-active");
+      note.style.zIndex = ++topZ;
+    }
+
+    function updateRestore() {
+      if (!restoreBtn) return;
+      var anyClosed = notes.some(function (n) { return n.classList.contains("is-closed"); });
+      restoreBtn.classList.toggle("is-visible", anyClosed);
+    }
+
+    function applyClamp(state) {
+      var note = state.note;
+      if (note.classList.contains("is-closed")) return;
+      var rect = note.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var margin = 32;
+      var dx = 0;
+      var dy = 0;
+
+      if (rect.right < margin) dx = margin - rect.right;
+      if (rect.left > vw - margin) dx = (vw - margin) - rect.left;
+      if (rect.top < 0) dy = -rect.top;
+      if (rect.top > vh - 24) dy = (vh - 24) - rect.top;
+
+      if (dx || dy) {
+        state.tx += dx;
+        state.ty += dy;
+        note.style.transform = "translate3d(" + state.tx + "px, " + state.ty + "px, 0)";
       }
     }
-    document.fonts.ready.then(async () => {
-      el.replaceChildren(out);
-      while (true) { await type(); await sleep(2200); await erase(); await sleep(500); }
+
+    notes.forEach(function (note) {
+      var state = { note: note, tx: 0, ty: 0 };
+      states.push(state);
+
+      note.addEventListener("focus", function () { activate(note); });
+
+      note.addEventListener("pointerdown", function (e) {
+        if (e.target.closest(".sticky-btn")) return;
+        activate(note);
+
+        var isCompactTouch = window.innerWidth <= 640 && e.pointerType === "touch";
+        if (isCompactTouch && !e.target.closest(".sticky-bar")) return;
+
+        var startX = e.clientX - state.tx;
+        var startY = e.clientY - state.ty;
+        var dragging = false;
+
+        /* compute viewport bounds once on pointerdown — zero layout reads during pointermove */
+        var rect = note.getBoundingClientRect();
+        var margin = 32;
+        var minTx = state.tx + (margin - rect.right);
+        var maxTx = state.tx + ((window.innerWidth - margin) - rect.left);
+        var minTy = state.ty - rect.top;
+        var maxTy = state.ty + ((window.innerHeight - 24) - rect.top);
+
+        if (note.setPointerCapture) note.setPointerCapture(e.pointerId);
+
+        function onMove(ev) {
+          var nx = ev.clientX - startX;
+          var ny = ev.clientY - startY;
+          if (!dragging && Math.hypot(nx - state.tx, ny - state.ty) > 3) {
+            dragging = true;
+            note.classList.add("is-dragging");
+          }
+          if (dragging) {
+            state.tx = Math.min(maxTx, Math.max(minTx, nx));
+            state.ty = Math.min(maxTy, Math.max(minTy, ny));
+            note.style.transform = "translate3d(" + state.tx + "px, " + state.ty + "px, 0)";
+          }
+        }
+
+        function onUp(ev) {
+          note.classList.remove("is-dragging");
+          if (note.hasPointerCapture && note.hasPointerCapture(ev.pointerId)) {
+            note.releasePointerCapture(ev.pointerId);
+          }
+          note.removeEventListener("pointermove", onMove);
+          note.removeEventListener("pointerup", onUp);
+          note.removeEventListener("pointercancel", onUp);
+        }
+
+        note.addEventListener("pointermove", onMove);
+        note.addEventListener("pointerup", onUp);
+        note.addEventListener("pointercancel", onUp);
+      });
+
+      var bar = note.querySelector(".sticky-bar");
+      bar.addEventListener("dblclick", function (e) {
+        if (e.target.closest(".sticky-btn")) return;
+        note.classList.toggle("is-collapsed");
+      });
+
+      note.querySelectorAll(".sticky-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var action = btn.dataset.action;
+          if (action === "close") {
+            note.classList.add("is-closed");
+            updateRestore();
+          } else if (action === "collapse") {
+            note.classList.toggle("is-collapsed");
+          } else if (action === "expand") {
+            note.classList.remove("is-collapsed");
+            note.classList.toggle("is-expanded");
+            applyClamp(state);
+          }
+        });
+      });
+    });
+
+    if (restoreBtn) {
+      restoreBtn.addEventListener("click", function () {
+        states.forEach(function (s) {
+          s.tx = 0;
+          s.ty = 0;
+          s.note.style.transform = "";
+          s.note.classList.remove("is-closed", "is-collapsed", "is-expanded");
+        });
+        updateRestore();
+      });
+    }
+
+    window.addEventListener("resize", function () {
+      states.forEach(applyClamp);
     });
   })();
 </script>
