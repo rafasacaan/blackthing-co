@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=blackthing%26co&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #efeeea;
@@ -58,7 +58,7 @@
   .cover .folio, .contact .mail, .contact .folio { margin-left: -0.088em; }
   .cover .folio { color: #9c9a94; }
   .cover .sub {
-    font-weight: 600;
+    font-weight: 400;
     font-size: clamp(13.5px, min(1.66vw, 2.6vh), 21.5px); line-height: 1.38;
     margin: min(2vw, 2.7vh) 0 min(1.6vw, 2vh) -0.088em;
   }
@@ -372,31 +372,126 @@
   (function () {
     var el = document.querySelector(".sub");
     if (!el || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var LINES = ["It's not just plugging in tech.", "Real shifts happen through people."];
+    var LINE1 = "It's not just plugging in tech.";
+    var PREFIX = "Real shifts happen through ";
+    var WORDS = ["people.", "teams.", "listening.", "understanding.", "trust."];
     var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var esc = function (t) { return t.replace(/&/g, "&amp;"); };
     var out = document.createElement("span");
     out.className = "typed";
     out.setAttribute("aria-hidden", "true");
 
-    async function type() {
-      var done = [];
-      for (var l = 0; l < LINES.length; l++) {
-        var line = LINES[l];
-        for (var i = 1; i <= line.length; i++) {
-          out.innerHTML = done.concat('<span class="cur">' + esc(line.slice(0, i)) + '</span>').join("<br>");
-          await sleep(38 + Math.random() * 30);
-        }
-        done.push(esc(line));
-        if (l < LINES.length - 1) await sleep(350);
+    function render(line1, line2) {
+      if (line2 === null) {
+        out.innerHTML = '<span class="cur">' + esc(line1) + '</span>';
+      } else {
+        out.innerHTML = esc(line1) + '<br><span class="cur">' + esc(line2) + '</span>';
       }
-      out.innerHTML = done.slice(0, -1).join("<br>") + '<br><span class="cur">' + done[done.length - 1] + '</span>';
+    }
+
+    var QWERTY = {
+      a: "s", d: "sf", e: "wr", g: "fh", i: "uo",
+      l: "k", m: "n", n: "bm", o: "ip", p: "o",
+      r: "et", s: "ad", t: "ry", u: "yi"
+    };
+
+    function pick(str) {
+      return str.charAt(Math.floor(Math.random() * str.length));
+    }
+
+    async function typeWord(word, allowTypo) {
+      var len = word.length;
+      var typoPos = -1;
+      var typoMode = null;
+
+      if (allowTypo && len >= 5) {
+        typoPos = 1 + Math.floor(Math.random() * (len - 3));
+        typoMode = Math.random() < 0.5 ? "swap" : "slip";
+      }
+
+      var typed = "";
+      for (var i = 0; i < len; i++) {
+        if (i === typoPos) {
+          if (typoMode === "swap" && i + 1 < len - 1) {
+            /* human transposition (e.g. "peolpe", "teasm", "trsut") */
+            typed += word.charAt(i + 1);
+            render(LINE1, PREFIX + typed);
+            await sleep(50 + Math.random() * 45);
+            typed += word.charAt(i);
+            render(LINE1, PREFIX + typed);
+            await sleep(210 + Math.random() * 140); /* brain notices */
+            for (var b = 0; b < 2; b++) {
+              typed = typed.slice(0, -1);
+              render(LINE1, PREFIX + typed);
+              await sleep(60 + Math.random() * 25);
+            }
+            await sleep(110 + Math.random() * 70);
+          } else {
+            /* adjacent QWERTY key slip + occasional 1-char overshoot */
+            var ch = word.charAt(i);
+            var neighbors = QWERTY[ch];
+            if (neighbors) {
+              var wrong = pick(neighbors);
+              typed += wrong;
+              render(LINE1, PREFIX + typed);
+              await sleep(55 + Math.random() * 45);
+
+              var overshoot = (i + 1 < len - 1 && Math.random() < 0.55) ? 1 : 0;
+              if (overshoot) {
+                typed += word.charAt(i + 1);
+                render(LINE1, PREFIX + typed);
+                await sleep(60 + Math.random() * 40);
+              }
+              await sleep(200 + Math.random() * 140); /* brain notices */
+              for (var r = 0; r < 1 + overshoot; r++) {
+                typed = typed.slice(0, -1);
+                render(LINE1, PREFIX + typed);
+                await sleep(58 + Math.random() * 25);
+              }
+              await sleep(110 + Math.random() * 70);
+            }
+          }
+        }
+        typed += word.charAt(i);
+        render(LINE1, PREFIX + typed);
+        await sleep(45 + Math.random() * 45);
+      }
+    }
+
+    async function run() {
+      for (var i = 1; i <= LINE1.length; i++) {
+        render(LINE1.slice(0, i), null);
+        await sleep(38 + Math.random() * 30);
+      }
+      await sleep(350);
+
+      for (var j = 1; j <= PREFIX.length; j++) {
+        render(LINE1, PREFIX.slice(0, j));
+        await sleep(38 + Math.random() * 30);
+      }
+      await typeWord(WORDS[0], false);
+
+      var idx = 0;
+      var justMadeTypo = false;
+      while (true) {
+        await sleep(3200);
+        var current = WORDS[idx];
+        for (var k = current.length - 1; k >= 0; k--) {
+          render(LINE1, PREFIX + current.slice(0, k));
+          await sleep(42);
+        }
+        await sleep(420);
+        idx = (idx + 1) % WORDS.length;
+        var doTypo = !justMadeTypo && Math.random() < 0.34;
+        await typeWord(WORDS[idx], doTypo);
+        justMadeTypo = doTypo;
+      }
     }
 
     function start() {
       el.textContent = "";
       el.appendChild(out);
-      type();
+      run();
     }
 
     if (document.fonts && document.fonts.ready) {
