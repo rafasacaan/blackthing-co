@@ -144,10 +144,14 @@
   @keyframes blink { 50% { opacity: 0; } }
 
   .contact { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 12px 24px; flex-wrap: wrap; padding: 0 var(--pad) min(var(--pad), 6vh); }
-  .contact .links { display: flex; align-items: center; gap: 18px; }
-  .contact .gh { display: block; width: clamp(12.5px, min(1.35vw, 1.9vh), 16px); height: auto; color: var(--ink); }
-  .contact .gh svg { display: block; width: 100%; height: auto; }
-  .contact .gh:hover { opacity: .6; }
+  .contact .links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .contact .cta {
+    font-weight: 400;
+    font-size: clamp(11.5px, min(1.38vw, 1.95vh), 16.5px);
+    line-height: 1.35;
+    margin-left: -0.088em;
+    color: var(--ink);
+  }
   .contact .mail { font-weight: 400; font-size: clamp(9px, min(1.08vw, 1.5vh), 13.5px); text-decoration: none; border-bottom: 1px solid var(--ink); }
   .contact .folio { font-size: clamp(8px, min(0.85vw, 1.17vh), 11px); letter-spacing: 0.01em; }
 
@@ -161,76 +165,86 @@
   .stickies-dock {
     display: flex;
     align-items: flex-start;
-    gap: 7px;
+    gap: 14px;
     flex-wrap: wrap;
-    margin-top: min(2vw, 22px);
+    margin-top: min(5vw, 56px);
     margin-left: -0.088em;
     max-width: 100%;
   }
   .stickies-col {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 12px;
     max-width: 100%;
   }
   .sticky {
     position: relative;
-    background: #a7ff9e;
+    background-color: #c5efb8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.25  0 0 0 0 0.08  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
     color: #0d0d0d;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    border: 1px solid rgba(0, 0, 0, 0.55);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(13, 13, 13, 0.45);
+    box-shadow: 0 2px 8px rgba(130, 128, 122, 0.24);
     -webkit-user-select: none;
     user-select: none;
     cursor: grab;
     touch-action: none;
-    transition: box-shadow .12s ease;
+    transition: box-shadow .15s ease, translate .15s ease, border-color .15s ease;
     contain: layout style;
     z-index: 10;
     max-width: 100%;
   }
+  :root[data-theme="dark"] .sticky:not([data-href]) {
+    border-color: rgba(13, 13, 13, 0.7);
+    box-shadow: 0 3px 10px rgba(160, 158, 152, 0.22);
+  }
   .sticky:focus-visible {
-    outline: 2px solid #0d0d0d;
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
   .sticky.is-active {
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 4px 12px rgba(130, 128, 122, 0.28);
   }
   .sticky.is-dragging {
     cursor: grabbing;
     will-change: transform;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+    box-shadow: 0 12px 24px rgba(120, 118, 112, 0.28);
   }
   .sticky--sm {
-    width: clamp(216px, 25.2vw, 324px);
+    width: clamp(228px, 26vw, 336px);
   }
   .sticky--hero {
-    width: clamp(234px, 30.6vw, 387px);
-    min-height: 106px;
+    width: clamp(280px, 39vw, 495px);
+    min-height: 118px;
+  }
+  .sticky--hero .sticky-body {
+    padding: 10px 14px 16px;
+    font-size: clamp(15px, 1.75vw, 22px);
+    line-height: 1.26;
   }
   .sticky.is-expanded {
     width: clamp(270px, 37.8vw, 468px);
     min-height: 162px;
   }
   .sticky.is-expanded .sticky-body {
-    padding: 8px 13px 16px;
+    padding: 10px 14px 14px;
   }
   .sticky-bar {
-    height: 12px;
+    height: 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 4px;
+    padding: 0 5px;
     background: transparent;
     border-bottom: 1px solid transparent;
-    transition: background .1s ease;
+    transition: background .12s ease;
     touch-action: none;
   }
   .sticky.is-active .sticky-bar,
   .sticky:hover .sticky-bar,
   .sticky.is-collapsed .sticky-bar {
-    background: #7ef471;
-    border-bottom-color: rgba(0, 0, 0, 0.1);
+    background: #a7e396;
+    border-bottom-color: rgba(0, 0, 0, 0.08);
   }
   .sticky-bar-title {
     display: none;
@@ -262,10 +276,10 @@
     height: 9px;
     display: grid;
     place-items: center;
-    color: rgba(0, 0, 0, 0.5);
+    color: rgba(0, 0, 0, 0.35);
     cursor: pointer;
     opacity: 0;
-    transition: opacity .1s ease, color .1s ease;
+    transition: opacity .12s ease, color .12s ease;
   }
   /* larger invisible touch/click target while keeping authentic 7px macOS Stickies visual */
   .sticky-btn::after {
@@ -287,40 +301,76 @@
     height: 7px;
   }
   .sticky-body {
-    padding: 5px 10px 12px;
+    padding: 8px 12px 13px;
     font-size: clamp(12.5px, 1.4vw, 18px);
-    line-height: 1.24;
+    line-height: 1.28;
     font-weight: 400;
     letter-spacing: -0.015em;
   }
   .sticky-title {
     font-weight: 700;
     display: block;
+    margin-bottom: 4px;
   }
+  .sticky-body p + p {
+    margin-top: .72em;
+  }
+  /* Clickable post stickies: soft Post-it yellow with paper grain + stacked card shadow + clear affordance */
   .sticky[data-href] {
     cursor: pointer;
+    background-color: #f5ebac;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    border-color: rgba(13, 13, 13, 0.58);
+    box-shadow: 3px 3px 0 #b8b5ad, 0 5px 12px rgba(130, 128, 122, 0.16);
+  }
+  :root[data-theme="dark"] .sticky[data-href] {
+    border-color: rgba(13, 13, 13, 0.85);
+    box-shadow: 3px 3px 0 rgba(184, 181, 173, 0.55), 0 6px 16px rgba(0, 0, 0, 0.28);
+  }
+  .sticky[data-href] .sticky-bar {
+    cursor: grab;
+  }
+  .sticky[data-href].is-active .sticky-bar,
+  .sticky[data-href]:hover .sticky-bar,
+  .sticky[data-href].is-collapsed .sticky-bar {
+    background: #eadb84;
+  }
+  .sticky[data-href]:not(.is-dragging):not(.is-collapsed):hover {
+    translate: 0 -2px;
+    border-color: #0d0d0d;
+    box-shadow: 5px 5px 0 #a3a098, 0 9px 18px rgba(130, 128, 122, 0.2);
+  }
+  :root[data-theme="dark"] .sticky[data-href]:not(.is-dragging):not(.is-collapsed):hover {
+    box-shadow: 5px 5px 0 rgba(184, 181, 173, 0.72), 0 10px 22px rgba(0, 0, 0, 0.34);
   }
   .sticky[data-href].is-dragging {
     cursor: grabbing;
   }
   .sticky[data-href] .sticky-body {
-    padding-right: 22px;
+    padding: 8px 12px 9px;
   }
-  .sticky-arrow {
-    position: absolute;
-    right: 7px;
-    bottom: 5px;
-    font-size: 11px;
-    line-height: 1;
-    color: rgba(0, 0, 0, 0.42);
-    pointer-events: none;
-    transition: transform .14s ease, color .14s ease;
+  .sticky-foot {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 2px 12px 10px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: .04em;
+    color: rgba(13, 13, 13, 0.55);
   }
-  .sticky[data-href]:hover .sticky-arrow {
+  .sticky-cta {
+    color: rgba(13, 13, 13, 0.78);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    transition: transform .15s ease, color .15s ease;
+  }
+  .sticky[data-href]:hover .sticky-cta {
     color: #000;
-    transform: translate(1px, -1px);
+    transform: translateX(3px);
   }
-  .sticky.is-collapsed .sticky-arrow {
+  .sticky.is-collapsed .sticky-foot {
     display: none;
   }
   .sticky.is-collapsed {
@@ -386,7 +436,6 @@
 <header class="page cover">
   <h1 class="logo">blackthing&amp;co</h1>
   <p class="sub" aria-label="It's not just plugging in tech. Real shifts happen through people.">It's not just plugging in tech.<br>Real shifts happen through people.</p>
-  <span class="folio">P.01 // PRESENTATION</span>
 
   <div class="stickies-dock" aria-label="Sticky notes">
     <article class="sticky sticky--hero" data-sticky tabindex="0">
@@ -394,7 +443,7 @@
         <button class="sticky-btn" type="button" data-action="close" aria-label="Close note" title="Close">
           <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="6" height="6"/></svg>
         </button>
-        <span class="sticky-bar-title">hello</span>
+        <span class="sticky-bar-title">about</span>
         <div class="sticky-controls">
           <button class="sticky-btn" type="button" data-action="collapse" aria-label="Collapse note" title="Collapse">
             <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M1 7L7 1V7H1Z"/></svg>
@@ -405,9 +454,7 @@
         </div>
       </div>
       <div class="sticky-body">
-        <span class="sticky-title">hello</span>
-        when everything is small and simple<br>
-        you understand it
+        <p>we are a small lab<br>rethinking messy workflows<br>around people<br>and building simple software<br>to MAKE IT WORK</p>
       </div>
     </article>
 
@@ -431,7 +478,9 @@
           <span class="sticky-title">what godel said</span>
           the theorem of incompleteness says more about life itself than maths
         </div>
-        <span class="sticky-arrow" aria-hidden="true">&#8599;</span>
+        <div class="sticky-foot">
+          <span class="sticky-cta">read note &rarr;</span>
+        </div>
       </article>
 
       <article class="sticky sticky--sm is-active" data-sticky data-href="/notes/bottlenecks/" role="link" tabindex="0">
@@ -453,7 +502,9 @@
           <span class="sticky-title">bottlenecks</span>
           where are they?
         </div>
-        <span class="sticky-arrow" aria-hidden="true">&#8599;</span>
+        <div class="sticky-foot">
+          <span class="sticky-cta">read note &rarr;</span>
+        </div>
       </article>
     </div>
   </div>
@@ -462,13 +513,10 @@
 
 <footer class="contact" id="contacto">
   <div class="links">
+    <p class="cta">Got a messy problem worth thinking through?</p>
     <a class="mail" href="mailto:hello@blackthing.co">hello@blackthing.co</a>
   </div>
   <div class="right">
-    <!-- TODO: GitHub org URL -->
-    <a class="gh" href="#contacto" aria-label="GitHub (coming soon)" aria-disabled="true" title="GitHub (coming soon)">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-    </a>
     <span class="folio">blackthing&amp;co — Santiago, 2026</span>
   </div>
 </footer>
@@ -479,7 +527,7 @@
     if (!el || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var LINE1 = "It's not just plugging in tech.";
     var PREFIX = "Real shifts happen through ";
-    var WORDS = ["people.", "teams.", "listening.", "understanding.", "trust."];
+    var WORDS = ["people.", "teams.", "listening.", "understanding.", "trust.", "stories.", "courage.", "creativity.", "connection.", "empathy.", "openness."];
     var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var esc = function (t) { return t.replace(/&/g, "&amp;"); };
     var out = document.createElement("span");
@@ -495,9 +543,9 @@
     }
 
     var QWERTY = {
-      a: "s", d: "sf", e: "wr", g: "fh", i: "uo",
+      a: "s", c: "xv", d: "sf", e: "wr", g: "fh", h: "gj", i: "uo",
       l: "k", m: "n", n: "bm", o: "ip", p: "o",
-      r: "et", s: "ad", t: "ry", u: "yi"
+      r: "et", s: "ad", t: "ry", u: "yi", y: "tu"
     };
 
     function pick(str) {
@@ -563,6 +611,27 @@
       }
     }
 
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function nextBag(lastWord, excludeFirst) {
+      var bag = shuffle(WORDS.slice(excludeFirst ? 1 : 0));
+      if (bag.length > 1 && bag[bag.length - 1] === lastWord) {
+        var swapIdx = Math.floor(Math.random() * (bag.length - 1));
+        var tmp = bag[bag.length - 1];
+        bag[bag.length - 1] = bag[swapIdx];
+        bag[swapIdx] = tmp;
+      }
+      return bag;
+    }
+
     async function run() {
       for (var i = 1; i <= LINE1.length; i++) {
         render(LINE1.slice(0, i), null);
@@ -574,21 +643,22 @@
         render(LINE1, PREFIX.slice(0, j));
         await sleep(38 + Math.random() * 30);
       }
-      await typeWord(WORDS[0], false);
+      var current = WORDS[0];
+      await typeWord(current, false);
 
-      var idx = 0;
+      var bag = nextBag(current, true);
       var justMadeTypo = false;
       while (true) {
         await sleep(3200);
-        var current = WORDS[idx];
         for (var k = current.length - 1; k >= 0; k--) {
           render(LINE1, PREFIX + current.slice(0, k));
           await sleep(42);
         }
         await sleep(420);
-        idx = (idx + 1) % WORDS.length;
+        if (!bag.length) bag = nextBag(current, false);
+        current = bag.pop();
         var doTypo = !justMadeTypo && Math.random() < 0.34;
-        await typeWord(WORDS[idx], doTypo);
+        await typeWord(current, doTypo);
         justMadeTypo = doTypo;
       }
     }
@@ -609,10 +679,6 @@
   (function () {
     var notes = Array.prototype.slice.call(document.querySelectorAll("[data-sticky]"));
     var restoreBtn = document.querySelector("[data-restore-stickies]");
-    var ghLink = document.querySelector(".contact .gh[aria-disabled='true']");
-    if (ghLink) {
-      ghLink.addEventListener("click", function (e) { e.preventDefault(); });
-    }
 
     var topZ = 20;
     var states = [];
